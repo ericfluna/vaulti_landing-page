@@ -10,126 +10,237 @@
       href="./assets/images/logo.svg"
       sizes="any"
     />
-    <link rel="stylesheet" href="./assets/css/style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@400;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              poppins: ["Poppins", "sans-serif"],
+              jetbrains: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              primary: "#58b5ae",
+              dark: "#222f4d",
+              light: "#f8f8f8",
+            },
+          },
+        },
+      };
+    </script>
   </head>
-  <body>
-    <header>
-      <div class="header-container">
-        <div class="logo-container">
-          <img src="./assets/images/logo.svg" height="60px" width="60px" />
-          <div>
-            <h2>Vaulti<br />Password Manager</h2>
+
+  <body class="bg-light font-poppins w-full h-full max-w-[100vw]">
+    <!-- Header ✅ -->
+    <header
+      class="sticky w-full top-0 left-0 z-[100] lg:py-5 lg:px-4 text-white font-jetbrains"
+    >
+      <div
+        class="bg-dark lg:rounded-2xl py-2 w-full flex flex-col lg:flex-row items-center justify-between"
+      >
+        <div class="flex items-center gap-5 p-3 px-6 lg:px-8 w-fit">
+          <img
+            src="./assets/images/logo.svg"
+            class="h-[50px] w-[50px] lg:h-[60px] lg:w-[60px]"
+          />
+          <div class="text-left">
+            <label class="text-lg lg:text-xl"
+              >Vaulti<br />Password Manager</label
+            >
           </div>
         </div>
       </div>
     </header>
-    <main >
-      <section class="hero-section">
-        <div
-          style="
-            padding: 25px 0px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-          "
-        >
-          <h1>Tu gestor de contraseñas seguro</h1>
-          <h2>
-            Vaulti permite almacenar, generar y gestionar contraseñas fuertes
-            desde una sola plataforma.
-          </h2>
-          <ul>
-            <li>🔒 Cifrado local/seguro de los datos del usuario.</li>
-            <li>🧠 Generador de contraseñas robustas.</li>
-            <li>📱 Adaptable a dispositivos móviles.</li>
-            <li>🖌️ Interfaz intuitiva y simplificada.</li>
-          </ul>
+    <!-- Header ✅ -->
 
-          <button class="cta-button">¡Pruébalo ahora!</button>
+    <main class="lg:p-5 lg:px-10 flex flex-col gap-7">
+      <!-- Hero -->
+      <section
+        class="bg-white lg:rounded-2xl p-6 lg:p-12 flex flex-col lg:flex-row justify-around items-center gap-8"
+      >
+        <div
+          class="py-4 flex flex-col justify-center w-full lg:w-[40%] text-center lg:text-left"
+        >
+          <div class="w-fit m-auto">
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl">
+              Tu gestor de contraseñas seguro
+            </h1>
+            <h2
+              class="text-lg sm:text-xl lg:text-2xl font-medium mt-4 hidden lg:block"
+            >
+              Vaulti permite almacenar, generar y gestionar contraseñas fuertes
+              desde una sola plataforma.
+            </h2>
+            <ul class="mt-4 text-sm sm:text-base space-y-1">
+              <li>🔒 Cifrado local/seguro de los datos del usuario.</li>
+              <li>🧠 Generador de contraseñas robustas.</li>
+              <li>📲 Adaptable a dispositivos móviles.</li>
+              <li>🖌️ Interfaz intuitiva y simplificada.</li>
+            </ul>
+            <button
+              class="bg-primary border border-primary rounded-lg text-white px-6 sm:px-8 py-3 lg:py-4 text-base lg:text-lg cursor-pointer w-[80%] my-4 hover:bg-light hover:text-primary hover:border-primary"
+            >
+              ¡Pruébalo ahora!
+            </button>
+          </div>
         </div>
-        <div style="display: flex; justify-content: center; padding: 25px 0px">
+        <div class="flex justify-center gap-4 flex-wrap">
           <img
-            style="transform: rotate(-3deg); border-radius: 10px"
+            class="rotate-[-3deg] rounded-lg h-[250px] sm:h-[350px] lg:h-[500px]"
             src="./assets/images/hero2.png"
             alt="Vaulti"
           />
           <img
-            style="transform: rotate(+3deg); border-radius: 10px"
+            class="rotate-[3deg] rounded-lg h-[250px] sm:h-[350px] lg:h-[500px]"
             src="./assets/images/hero1.png"
             alt="Vaulti"
           />
         </div>
       </section>
-      <section class="features-section">
-        <h1>Funcionalidades</h1>
-
-        <div class="feature-card-container">
-          <div class="feature-card">
-            <div class="feature-icon">🔒</div>
-            <h3>Seguridad Impenetrable</h3>
-            <ul>
-              <li>Cifrado local con AES-256 y Argon2</li>
-              <li>Tus datos nunca salen de tu dispositivo</li>
-              <li>Protección contra brechas de seguridad</li>
-            </ul>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon">🔄</div>
-            <h3>Generación Inteligente</h3>
-            <ul>
-              <li>Crea contraseñas robustas al instante</li>
-              <li>Personaliza longitud y caracteres</li>
-              <li>Nunca repitas contraseñas again</li>
-            </ul>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon">📱</div>
-            <h3>Acceso sin Esfuerzo</h3>
-            <ul>
-              <li>Interfaz limpia y minimalista</li>
-              <li>Búsqueda y organización intuitiva</li>
-              <li>Sincronización entre dispositivos</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      <!-- Cómo funciona -->
       <section
-        style="
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 7rem;
-        "
+        class="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-28"
       >
-        <img src="./assets/images/description.svg" height="400px" />
+        <img
+          src="./assets/images/description.svg"
+          class="h-[200px] sm:h-[300px] lg:h-[400px]"
+        />
+        <div class="flex flex-col items-center lg:items-start justify-center mx-2">
+          <h2 class="text-xl sm:text-2xl mb-4">¿Cómo funciona?</h2>
+          <div
+            class="bg-white rounded-xl p-6 sm:p-12 shadow-lg text-sm sm:text-base"
+          >
+            <ol class="space-y-4">
+  <li class="flex items-start gap-3">
+    <span class="text-2xl">🔐</span>
+    <div>
+      <strong class="block text-[#2c3e50]">Crea tu bóveda</strong>
+      <span class="text-[#7f8c8d]">Guarda todas tus contraseñas en un espacio seguro y cifrado en segundos.</span>
+    </div>
+  </li>
+  <li class="flex items-start gap-3">
+    <span class="text-2xl">✨</span>
+    <div>
+      <strong class="block text-[#2c3e50]">Genera contraseñas únicas</strong>
+      <span class="text-[#7f8c8d]">Crea claves imposibles de adivinar con un clic.</span>
+    </div>
+  </li>
+  <li class="flex items-start gap-3">
+    <span class="text-2xl">📋</span>
+    <div>
+      <strong class="block text-[#2c3e50]">Accede y copia fácilmente</strong>
+      <span class="text-[#7f8c8d]">Recupera tu contraseña y cópiala al portapapeles durante 60 segundos para usarla donde quieras.</span>
+    </div>
+  </li>
+</ol>
 
-        <div
-          style="
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-          "
-        >
-          <h1>¿Cómo funciona?</h1>
-          <div class="description-card">
-            <ol>
-              <li>🔐 Crea tu bóveda</li>
-              <li>🎨 Genera contraseñas</li>
-              <li>⚡ Usa sin esfuerzo</li>
-            </ol>
+
           </div>
         </div>
       </section>
+      <!-- Funcionalidades -->
+      <section
+        class="bg-white lg:rounded-2xl p-6 sm:p-12 flex flex-col items-center gap-8"
+      >
+        <h2 class="text-xl sm:text-2xl">Funcionalidades</h2>
+        <div
+          class="flex flex-col md:flex-row w-full items-stretch justify-evenly gap-6"
+        >
+          <div
+            class="max-w-full md:max-w-[400px] flex-1 bg-white rounded-xl p-6 sm:p-12 shadow-lg transition-transform duration-300 hover:translate-y-[-5px]"
+          >
+            <div class="text-4xl sm:text-[2.5rem] mb-4">🔒</div>
+            <h3 class="text-lg sm:text-[1.5rem] mb-6 text-[#2c3e50]">
+              Seguridad Impenetrable
+            </h3>
+            <ul class="list-none pl-0 text-sm sm:text-base">
+              <li
+                class="mb-4 relative pl-6 text-[#7f8c8d] before:content-['✓'] before:text-[#3498db] before:absolute before:left-0"
+              >
+                Cifrado local con AES-256 y Argon2
+              </li>
+              <li
+                class="mb-4 relative pl-6 text-[#7f8c8d] before:content-['✓'] before:text-[#3498db] before:absolute before:left-0"
+              >
+                Tus datos nunca salen de tu dispositivo
+              </li>
+              <li
+                class="mb-4 relative pl-6 text-[#7f8c8d] before:content-['✓'] before:text-[#3498db] before:absolute before:left-0"
+              >
+                Protección contra brechas de seguridad
+              </li>
+            </ul>
+          </div>
+
+          <div
+            class="max-w-full md:max-w-[400px] flex-1 bg-white rounded-xl p-6 sm:p-12 shadow-lg transition-transform duration-300 hover:translate-y-[-5px]"
+          >
+            <div class="text-4xl sm:text-[2.5rem] mb-4">📱</div>
+            <h3 class="text-lg sm:text-[1.5rem] mb-6 text-[#2c3e50]">
+              Acceso sin Esfuerzo
+            </h3>
+            <ul class="list-none pl-0 text-sm sm:text-base">
+              <li
+                class="mb-4 relative pl-6 text-[#7f8c8d] before:content-['✓'] before:text-[#3498db] before:absolute before:left-0"
+              >
+                Interfaz limpia y minimalista
+              </li>
+              <li
+                class="mb-4 relative pl-6 text-[#7f8c8d] before:content-['✓'] before:text-[#3498db] before:absolute before:left-0"
+              >
+                Búsqueda y organización intuitiva
+              </li>
+            </ul>
+          </div>
+
+          <div
+            class="max-w-full md:max-w-[400px] flex-1 bg-white rounded-xl p-6 sm:p-12 shadow-lg transition-transform duration-300 hover:translate-y-[-5px]"
+          >
+            <div class="text-4xl sm:text-[2.5rem] mb-4">🔄</div>
+            <h3 class="text-lg sm:text-[1.5rem] mb-6 text-[#2c3e50]">
+              Generación Inteligente
+            </h3>
+            <ul class="list-none pl-0 text-sm sm:text-base">
+              <li
+                class="mb-4 relative pl-6 text-[#7f8c8d] before:content-['✓'] before:text-[#3498db] before:absolute before:left-0"
+              >
+                Crea contraseñas robustas al instante
+              </li>
+              <li
+                class="mb-4 relative pl-6 text-[#7f8c8d] before:content-['✓'] before:text-[#3498db] before:absolute before:left-0"
+              >
+                Personaliza longitud y caracteres
+              </li>
+              <li
+                class="mb-4 relative pl-6 text-[#7f8c8d] before:content-['✓'] before:text-[#3498db] before:absolute before:left-0"
+              >
+                Nunca repitas contraseñas
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="text-center text-sm sm:text-base my-10">
+                
+        <a href="#top" class="bg-[#f0f0f0] hover:bg-[#E8E8E8] block mx-auto my-2 w-fit px-4 py-2 rounded-lg transition-colors duration-300">          
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" class="inline-block">
+            <path d="M6.53033 0.46967C6.23744 0.176777 5.76256 0.176777 5.46967 0.46967L0.696699 5.24264C0.403806 5.53553 0.403806 6.01041 0.696699 6.3033C0.989592 6.59619 1.46447 6.59619 1.75736 6.3033L6 2.06066L10.2426 6.3033C10.5355 6.59619 11.0104 6.59619 11.3033 6.3033C11.5962 6.01041 11.5962 5.53553 11.3033 5.24264L6.53033 0.46967ZM6 12H6.75L6.75 1H6H5.25L5.25 12H6Z" fill="black"/>
+          </svg>
+        </a>
+
+        <p class="text-gray-600">
+          &copy; 2025 Vaulti.
+        </p>
+        <p class="text-gray-500">
+          Creado con ❤️ por el equipo de Vaulti.
+        </p>
     </main>
-    <footer></footer>
   </body>
 </html>
